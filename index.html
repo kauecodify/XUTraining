@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJETO XU // Treinamento &amp; Desenvolvimento Técnico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg-color: #fdf2f2;
+            --surface-color: #ffffff;
+            --primary-red: #b81d13;
+            --dark-red: #7a1009;
+            --soft-red-bg: #fae6e5;
+            --text-main: #1a0807;
+            --text-muted: #5c3a38;
+            --border-light: #e5b8b5;
+            --success-bg: #e7f5ec;
+            --success-fg: #14521f;
+            --success-border: #1e7a33;
+            --font-mono: 'IBM Plex Mono', 'Courier Prime', Courier, monospace;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .site-header {
+            background-color: var(--primary-red);
+            color: #fff;
+            border-bottom: 3px solid var(--dark-red);
+            padding: 20px 0;
+        }
+        
+        .header-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        
+        .logo-frame {
+            width: 84px;
+            height: 84px;
+            background-color: #000;
+            border: 2px solid #fff;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .brand-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            display: block;
+        }
+        
+        .doc-code {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            color: #ffd6d4;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .brand h1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #fff;
+        }
+        
+        .subtitle {
+            font-size: 11px;
+            color: #ffe3e1;
+            margin-top: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            transition: all 0.15s ease;
+        }
+        
+        .nav-links a:hover {
+            border-color: #fff;
+            background-color: var(--dark-red);
+        }
+        
+        .api-status {
+            display: none;
+            padding: 10px 16px;
+            margin: 20px 0 0;
+            font-size: 12px;
+            border: 1px solid var(--border-light);
+            background: var(--surface-color);
+            color: var(--text-muted);
+        }
+        
+        .api-status.show {
+            display: block;
+        }
+        
+        .api-status.success {
+            border-color: var(--success-border);
+            background: var(--success-bg);
+            color: var(--success-fg);
+        }
+        
+        .api-status.error {
+            border-color: var(--primary-red);
+            background: var(--soft-red-bg);
+            color: var(--dark-red);
+        }
+        
+        .section-block {
+            padding: 56px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .section-header {
+            margin-bottom: 32px;
+            max-width: 780px;
+        }
+        
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            color: var(--dark-red);
+        }
+        
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        
+        .filter-btn {
+            background: var(--surface-color);
+            border: 1px solid var(--primary-red);
+            color: var(--primary-red);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-red);
+            color: #fff;
+        }
+        
+        .nr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        
+        .nr-card {
+            background: var(--surface-color);
+            border: 1px solid var(--primary-red);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .nr-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px dashed var(--border-light);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .nr-code {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--primary-red);
+        }
+        
+        .nr-hours {
+            font-size: 12px;
+            background: var(--soft-red-bg);
+            color: var(--dark-red);
+            font-weight: 600;
+            padding: 2px 6px;
+            border: 1px solid var(--border-light);
+        }
+        
+        .nr-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+        
+        .nr-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+        
+        .nr-practice {
+            font-size: 11px;
+            background: var(--soft-red-bg);
+            padding: 10px;
+            border-left: 3px solid var(--primary-red);
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+        
+        .btn-add-scope {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--primary-red);
+            color: var(--primary-red);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        
+        .btn-add-scope:hover {
+            background: var(--dark-red);
+            border-color: var(--dark-red);
+            color: #fff;
+        }
+        
+        .btn-add-scope.selected {
+            background: var(--primary-red);
+            border-color: var(--primary-red);
+            color: #fff;
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        
+        .media-card {
+            background: var(--surface-color);
+            border: 1px solid var(--primary-red);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .media-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--primary-red);
+            filter: contrast(1.04);
+            display: block;
+            background-color: var(--soft-red-bg);
+        }
+        
+        .media-card figcaption {
+            padding: 16px;
+        }
+        
+        .media-card .tag {
+            display: block;
+            font-size: 11px;
+            color: var(--primary-red);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .media-card strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+        
+        .media-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .media-card .media-scope {
+            display: block;
+            margin-top: 8px;
+            font-size: 10px;
+            color: var(--dark-red);
+            background: var(--soft-red-bg);
+            padding: 4px 6px;
+            border-left: 2px solid var(--primary-red);
+        }
+        
+        .media-empty {
+            display: none;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            border: 1px dashed var(--primary-red);
+            background: var(--surface-color);
+            margin-top: 20px;
+        }
+        /* PROPOSAL */
+        
+        .proposal-workspace {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 32px;
+            align-items: start;
+        }
+        
+        @media (max-width: 920px) {
+            .proposal-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .config-panel {
+            background: var(--surface-color);
+            border: 1px solid var(--primary-red);
+            padding: 24px;
+        }
+        
+        .config-panel h3 {
+            font-size: 14px;
+            color: var(--dark-red);
+            border-bottom: 1px solid var(--primary-red);
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--dark-red);
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px 10px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-color);
+            color: var(--text-main);
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            background: #fff;
+            border-color: var(--primary-red);
+        }
+        
+        .nr-checklist {
+            max-height: 240px;
+            overflow-y: auto;
+            border: 1px solid var(--border-light);
+            padding: 10px;
+            background: var(--bg-color);
+        }
+        
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 6px 0;
+            border-bottom: 1px dotted var(--border-light);
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        
+        .check-item:last-child {
+            border-bottom: none;
+        }
+        
+        .check-item input {
+            margin-top: 3px;
+            accent-color: var(--primary-red);
+        }
+        
+        .document-preview {
+            background: #fff;
+            border: 2px solid var(--primary-red);
+            padding: 32px;
+            box-shadow: 6px 6px 0px rgba(184, 29, 19, 0.16);
+        }
+        
+        .doc-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+        }
+        
+        .doc-header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .doc-logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            background: #000;
+            border: 1px solid var(--primary-red);
+            padding: 2px;
+        }
+        
+        .doc-top-bar strong {
+            color: var(--dark-red);
+        }
+        
+        .doc-meta {
+            text-align: right;
+        }
+        
+        .doc-divider {
+            border: 0;
+            border-top: 1px solid var(--primary-red);
+            margin: 18px 0;
+        }
+        
+        .doc-client-box {
+            background: var(--soft-red-bg);
+            border: 1px solid var(--border-light);
+            padding: 14px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .doc-client-box p {
+            margin-bottom: 4px;
+        }
+        
+        .doc-client-box p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .doc-client-box .highlight {
+            display: inline-block;
+            background: var(--primary-red);
+            color: #fff;
+            font-weight: 600;
+            padding: 1px 8px;
+            margin-left: 4px;
+        }
+        
+        .doc-section {
+            margin-bottom: 20px;
+        }
+        
+        .doc-section h4 {
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--primary-red);
+            color: #fff;
+            padding: 5px 8px;
+            margin-bottom: 10px;
+        }
+        
+        .doc-section p,
+        .doc-list {
+            font-size: 12px;
+        }
+        
+        .doc-list {
+            padding-left: 18px;
+        }
+        
+        .doc-list li {
+            margin-bottom: 4px;
+        }
+        
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .doc-table th,
+        .doc-table td {
+            border: 1px solid var(--primary-red);
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .doc-table th {
+            background: var(--soft-red-bg);
+            color: var(--dark-red);
+        }
+        
+        .total-hours {
+            text-align: right;
+            font-size: 12px;
+            color: var(--dark-red);
+        }
+        
+        .doc-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--primary-red);
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary,
+        .btn-secondary,
+        .btn-tertiary {
+            flex: 1;
+            min-width: 160px;
+            padding: 12px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--primary-red);
+            transition: all 0.15s ease;
+        }
+        
+        .btn-primary {
+            background: var(--primary-red);
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background: var(--dark-red);
+            border-color: var(--dark-red);
+        }
+        
+        .btn-secondary {
+            background: #fff;
+            color: var(--primary-red);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--soft-red-bg);
+        }
+        
+        .btn-tertiary {
+            background: var(--dark-red);
+            color: #fff;
+            border-color: var(--dark-red);
+        }
+        
+        .btn-tertiary:hover {
+            background: #5a0a06;
+        }
+        
+        .btn-primary:disabled,
+        .btn-tertiary:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+        
+        .submit-status {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            font-size: 12px;
+            border-left: 3px solid var(--primary-red);
+            background: var(--soft-red-bg);
+            color: var(--dark-red);
+            word-break: break-word;
+        }
+        
+        .submit-status.show {
+            display: block;
+        }
+        
+        .submit-status.success {
+            border-left-color: var(--success-border);
+            background: var(--success-bg);
+            color: var(--success-fg);
+        }
+        
+        .submit-status.error {
+            border-left-color: var(--dark-red);
+            background: #fbe2e0;
+            color: var(--dark-red);
+        }
+        
+        .submit-status a {
+            color: inherit;
+            font-weight: 600;
+        }
+        
+        .submit-status pre {
+            font-size: 10px;
+            background: #fff;
+            border: 1px solid var(--border-light);
+            padding: 8px;
+            margin-top: 8px;
+            overflow-x: auto;
+            max-height: 180px;
+        }
+        
+        .site-footer {
+            background-color: var(--dark-red);
+            color: #ffe3e1;
+            padding: 32px 0;
+            font-size: 12px;
+        }
+        
+        .site-footer strong {
+            color: #fff;
+        }
+        
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        @media print {
+            body {
+                background: #fff;
+            }
+            .site-header,
+            #catalogo,
+            #evidencias,
+            .config-panel,
+            .no-print,
+            .api-status,
+            .submit-status {
+                display: none !important;
+            }
+            .section-block {
+                padding: 0;
+                border: none;
+            }
+            .section-header {
+                display: none;
+            }
+            .proposal-workspace {
+                display: block;
+            }
+            .document-preview {
+                border: 1px solid var(--primary-red);
+                box-shadow: none;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-grid">
+            <div class="brand">
+                <div class="logo-frame">
+                    <img src="./media/logo.jpg" alt="Projeto XU" class="brand-logo">
+                </div>
+                <div>
+                    <span class="doc-code">DOC-REF // PXU-2026-NR</span>
+                    <h1>PROJETO XU</h1>
+                    <p class="subtitle">TREINAMENTO &amp; DESENVOLVIMENTO // BRIGADA DE INCÊNDIO E NORMAS REGULAMENTADORAS</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#catalogo">[01] CATÁLOGO DE NRs</a>
+                <a href="#evidencias">[02] REGISTRO OPERACIONAL</a>
+                <a href="#gerador">[03] GERAR PROPOSTA</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div id="api-status" class="api-status" role="status" aria-live="polite"></div>
+
+        <section id="catalogo" class="section-block">
+            <div class="section-header">
+                <h2>[01] ESCOPO TÉCNICO E CAPACITAÇÃO PRÁTICA</h2>
+                <p>Instrução teórica e prática rigorosamente alinhada às Normas Regulamentadoras (MTE) e Instruções Técnicas do Corpo de Bombeiros (IT-17).
+                </p>
+            </div>
+
+            <div class="filter-bar" data-bar="catalog">
+                <button class="filter-btn active" data-filter="all">TODAS AS
+            NORMAS</button>
+                <button class="filter-btn" data-filter="incendio">COMBATE A INCÊNDIO /
+            APH</button>
+                <button class="filter-btn" data-filter="altura">ALTURA / ESPAÇO
+            CONFINADO</button>
+                <button class="filter-btn" data-filter="operacional">OPERACIONAL /
+            MÁQUINAS</button>
+            </div>
+
+            <div id="nr-grid" class="nr-grid"></div>
+        </section>
+
+        <section id="evidencias" class="section-block">
+            <div class="section-header">
+                <h2>[02] EXECUÇÃO EM CAMPO E INSTRUÇÃO REAL</h2>
+                <p>Treinamentos in-company com equipamentos homologados, simulação de cenários reais e manuseio prático. Use os filtros para alocar apenas as evidências relacionadas aos treinamentos selecionados na proposta.
+                </p>
+            </div>
+
+            <div class="filter-bar" data-bar="media">
+                <button class="filter-btn active" data-media-filter="all">TODAS AS
+            EVIDÊNCIAS</button>
+                <button class="filter-btn" data-media-filter="selected">SOMENTE DA
+            PROPOSTA</button>
+                <button class="filter-btn" data-media-filter="incendio">INCÊNDIO /
+            APH</button>
+                <button class="filter-btn" data-media-filter="altura">ALTURA /
+            CONFINADO</button>
+                <button class="filter-btn" data-media-filter="operacional">OPERACIONAL
+            / MÁQUINAS</button>
+            </div>
+
+            <div class="media-grid" id="media-grid">
+                <figure class="media-card" data-related="nr23-it17" data-category="incendio">
+                    <img src="media/pratica-hidrante.jpg" alt="Combate a incêndio com mangueira">
+                    <figcaption>
+                        <span class="tag">FIG. 01 // PRÁTICA</span>
+                        <strong>COMBATE A INCÊNDIO E HIDRANTES (NR-23 / IT-17)</strong>
+                        <p>Operação real de linhas de mangueira, esguichos reguláveis e controle de pressão em ambiente externo.</p>
+                        <span class="media-scope">VÍNCULO: NR-23 / IT-17</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="aph-bls" data-category="incendio">
+                    <img src="media/pratica-aph.jpg" alt="Treinamento de Primeiros Socorros e APH">
+                    <figcaption>
+                        <span class="tag">FIG. 02 // PRÁTICA</span>
+                        <strong>ATENDIMENTO PRÉ-HOSPITALAR E RCP</strong>
+                        <p>Protocolos de suporte básico à vida, desobstrução de vias aéreas em adultos/lactentes e imobilização.</p>
+                        <span class="media-scope">VÍNCULO: APH / BLS</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr35" data-category="altura">
+                    <img src="media/pratica-nr35-equip.jpg" alt="Equipamentos de Trabalho em Altura NR-35">
+                    <figcaption>
+                        <span class="tag">FIG. 03 // INSPEÇÃO EPI</span>
+                        <strong>SISTEMAS DE ANCORAGEM E EPI (NR-35)</strong>
+                        <p>Inspeção pré-uso de cinturão tipo paraquedista, talabartes com absorvedor de energia, trava-quedas e nós.</p>
+                        <span class="media-scope">VÍNCULO: NR-35</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr23-it17" data-category="incendio">
+                    <img src="media/teorica-nr23.jpg" alt="Instrução Teórica NR-23 e Extintores">
+                    <figcaption>
+                        <span class="tag">FIG. 04 // TEORIA</span>
+                        <strong>PREVENÇÃO E CLASSES DE FOGO (NR-23)</strong>
+                        <p>Identificação de agentes extintores (Água, PQS, CO2), propagação térmica e planos de abandono.</p>
+                        <span class="media-scope">VÍNCULO: NR-23 / IT-17</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr05,nr06,nr18" data-category="operacional">
+                    <img src="media/teorica-sala.jpg" alt="Briefing Técnico Corporativo">
+                    <figcaption>
+                        <span class="tag">FIG. 05 // IN-COMPANY</span>
+                        <strong>ANÁLISE DE RISCO E LEGISLAÇÃO (NR-01 / PGR)</strong>
+                        <p>Adequação documental, emissão de Permissão de Trabalho (PT) e Análise Preliminar de Risco (APR).</p>
+                        <span class="media-scope">VÍNCULO: NR-05 · NR-06 · NR-18</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr35" data-category="altura">
+                    <img src="media/teorica-nr35-grupo.jpg" alt="Turma de Trabalho em Altura">
+                    <figcaption>
+                        <span class="tag">FIG. 06 // CERTIFICAÇÃO</span>
+                        <strong>CAPACITAÇÃO DE EQUIPES OPERACIONAIS</strong>
+                        <p>Avaliação teórica e prática individualizada para emissão de certificado com validade legal.</p>
+                        <span class="media-scope">VÍNCULO: NR-35</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr10" data-category="operacional">
+                    <img src="media/pratica-nr10.jpg" alt="Prática de Segurança em Eletricidade NR-10">
+                    <figcaption>
+                        <span class="tag">FIG. 07 // PRÁTICA</span>
+                        <strong>BLOQUEIO E ETIQUETAGEM (LOTO / NR-10)</strong>
+                        <p>Desenergização controlada, teste de ausência de tensão e uso de vestimentas isolantes.</p>
+                        <span class="media-scope">VÍNCULO: NR-10</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr11" data-category="operacional">
+                    <img src="media/pratica-nr11-empilhadeira.jpg" alt="Operação de Empilhadeira NR-11">
+                    <figcaption>
+                        <span class="tag">FIG. 08 // PRÁTICA</span>
+                        <strong>MOVIMENTAÇÃO DE CARGAS (NR-11)</strong>
+                        <p>Checklist diário do equipamento, equilíbrio de centro de carga e circuito prático de manobras.</p>
+                        <span class="media-scope">VÍNCULO: NR-11</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr12" data-category="operacional">
+                    <img src="media/pratica-nr12-maquina.jpg" alt="Segurança em Máquinas e Equipamentos NR-12">
+                    <figcaption>
+                        <span class="tag">FIG. 09 // INSPEÇÃO</span>
+                        <strong>PROTEÇÕES E INTERTRAVAMENTO (NR-12)</strong>
+                        <p>Inspeção de proteções fixas/móveis, dispositivos de parada de emergência e bloqueio.</p>
+                        <span class="media-scope">VÍNCULO: NR-12</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr33" data-category="altura">
+                    <img src="media/pratica-nr33-confinado.jpg" alt="Espaço Confinado NR-33">
+                    <figcaption>
+                        <span class="tag">FIG. 10 // PRÁTICA</span>
+                        <strong>MONITORAMENTO DE ATMOSFERA (NR-33)</strong>
+                        <p>Operação de detector multigases, ventilação exaustora e simulação de resgate em espaço confinado.</p>
+                        <span class="media-scope">VÍNCULO: NR-33</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr06" data-category="operacional">
+                    <img src="media/pratica-nr06-epi.jpg" alt="Equipamento de Proteção Individual NR-06">
+                    <figcaption>
+                        <span class="tag">FIG. 11 // INSPEÇÃO EPI</span>
+                        <strong>SELEÇÃO E ENSAIO DE EPI (NR-06)</strong>
+                        <p>Ajuste correto, ensaio de vedação respiratória e higienização de equipamentos.</p>
+                        <span class="media-scope">VÍNCULO: NR-06</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr05" data-category="operacional">
+                    <img src="media/pratica-nr05-cipa.jpg" alt="CIPA - Comissão Interna de Prevenção">
+                    <figcaption>
+                        <span class="tag">FIG. 12 // TEORIA</span>
+                        <strong>MAPA DE RISCOS E CIPA (NR-05)</strong>
+                        <p>Elaboração prática do Mapa de Riscos na planta da empresa e roteiro de inspeção.</p>
+                        <span class="media-scope">VÍNCULO: NR-05</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card" data-related="nr18" data-category="altura">
+                    <img src="media/pratica-nr18-andaime.jpg" alt="Andaimes e Construção Civil NR-18">
+                    <figcaption>
+                        <span class="tag">FIG. 13 // PRÁTICA</span>
+                        <strong>ANDAIMES E PROTEÇÃO PERIFÉRICA (NR-18)</strong>
+                        <p>Verificação de estabilidade de plataformas, ancoragem de andaimes e sinalização de área.</p>
+                        <span class="media-scope">VÍNCULO: NR-18</span>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <p id="media-empty" class="media-empty">
+                Nenhuma evidência fotográfica corresponde ao filtro atual. Selecione outros treinamentos ou altere o filtro.
+            </p>
+        </section>
+
+        <!-- SEÇÃO 03: GERADOR -->
+        <section id="gerador" class="section-block">
+            <div class="section-header">
+                <h2>[03] AUTOMAÇÃO DE PROPOSTA TÉCNICA E COMERCIAL</h2>
+                <p>Selecione os treinamentos desejados e preencha os dados da empresa contratante para gerar o documento oficial instantaneamente.</p>
+            </div>
+
+            <div class="proposal-workspace">
+
+                <form id="proposal-form" class="config-panel" onsubmit="return false;">
+                    <h3>PARÂMETROS DA CONTRATANTE</h3>
+
+                    <div class="form-group">
+                        <label for="client-name">RAZÃO SOCIAL / CONDOMÍNIO / EMPRESA
+                *</label>
+                        <input type="text" id="client-name" required placeholder="Ex: Indústria Metalúrgica Alfa Ltda">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client-cnpj">CNPJ (OPCIONAL)</label>
+                            <input type="text" id="client-cnpj" placeholder="00.000.000/0001-00">
+                        </div>
+                        <div class="form-group">
+                            <label for="client-contact">RESPONSÁVEL / CONTATO *</label>
+                            <input type="text" id="client-contact" required placeholder="Nome do solicitante">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="trainees-count">NÚMERO ESTIMADO DE ALUNOS *</label>
+                            <input type="number" id="trainees-count" min="1" max="200" value="12" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="training-location">LOCAL DE EXECUÇÃO *</label>
+                            <select id="training-location">
+                  <option
+                    value="In-Company (Nas instalações do cliente)">In-Company
+                    (No cliente)</option>
+                  <option value="Campo de Treinamento Projeto XU">Campo de
+                    Treinamento Projeto XU</option>
+                  <option
+                    value="Híbrido (Teoria Online + Prática Presencial)">Híbrido
+                    (Teoria + Prática)</option>
+                </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>SELECIONE AS NRs / TREINAMENTOS PARA O ESCOPO:</label>
+                        <div id="checklist-nrs" class="nr-checklist"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custom-notes">OBSERVAÇÕES TÉCNICAS ADICIONAIS</label>
+                        <textarea id="custom-notes" rows="3" placeholder="Ex: Necessidade de simulação noturna, foco em telhado metálico, emissão de ART..."></textarea>
+                    </div>
+                </form>
+
+                <div class="document-preview" id="printable-proposal">
+                    <div class="doc-top-bar">
+                        <div class="doc-header-brand">
+                            <img src="media/logo-projeto-xu.png" alt="Logo Projeto XU" class="doc-logo" onerror="this.style.display='none'">
+                            <div>
+                                <strong>PROJETO XU // TREINAMENTO &amp;
+                    DESENVOLVIMENTO</strong><br>
+                                <span>BRIGADA DE INCÊNDIO E NORMAS TÉCNICAS</span><br>
+                                <span>CONTATO TÉCNICO: (11) 99576-3087</span>
+                            </div>
+                        </div>
+                        <div class="doc-meta">
+                            <span>PROPOSTA Nº: <strong id="prop-id">Aguardando
+                    registro</strong></span><br>
+                            <span>DATA: <strong
+                    id="prop-date">--/--/----</strong></span><br>
+                            <span>VALIDADE: <strong>15 DIAS</strong></span>
+                        </div>
+                    </div>
+
+                    <hr class="doc-divider">
+
+                    <div class="doc-client-box">
+                        <p><strong>CONTRATANTE:</strong> <span id="out-client">[Aguardando
+                  preenchimento]</span></p>
+                        <p><strong>CNPJ:</strong> <span id="out-cnpj">Não informado</span> | <strong>A/C:</strong> <span id="out-contact">[Responsável]</span></p>
+                        <p><strong>Nº DE PARTICIPANTES:</strong> <span id="out-count" class="highlight">12</span></p>
+                        <p><strong>MODALIDADE:</strong> <span id="out-location">In-Company
+                  (Nas instalações do cliente)</span></p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h4>1. OBJETO E METODOLOGIA PRÁTICA</h4>
+                        <p>Apresentamos proposta técnica para capacitação profissional com foco em prevenção de acidentes, resposta a emergências e conformidade legal. Todos os módulos contemplam fundamentação teórica objetiva e execução prática intensiva
+                            com equipamentos homologados.
+                        </p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h4>2. ESCOPO DE TREINAMENTOS SELECIONADOS</h4>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th>NORMA</th>
+                                    <th>DESCRIÇÃO TÉCNICA</th>
+                                    <th>CARGA</th>
+                                </tr>
+                            </thead>
+                            <tbody id="out-nr-table">
+                                <tr>
+                                    <td colspan="3">Selecione ao menos um treinamento ao lado.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="total-hours"><strong>CARGA HORÁRIA TOTAL
+                  ESTIMADA:</strong> <span id="out-total-hours">0</span> horas
+                        </p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h4>3. ENTREGÁVEIS E CONFORMIDADE</h4>
+                        <ul class="doc-list">
+                            <li>Certificados individuais nominais assinados por instrutor habilitado e responsável técnico.</li>
+                            <li>Lista de presença oficial e relatório fotográfico de execução prática para auditoria (eSocial / PGR).</li>
+                            <li>Fornecimento de materiais didáticos, manequins de APH, extintores de instrução e EPIs de demonstração.</li>
+                        </ul>
+                    </div>
+
+                    <div class="doc-section" id="out-notes-block" style="display:none;">
+                        <h4>4. OBSERVAÇÕES ESPECÍFICAS</h4>
+                        <p id="out-notes"></p>
+                    </div>
+
+                    <div class="doc-actions no-print">
+                        <button type="button" id="btn-print" class="btn-primary">IMPRIMIR
+                / SALVAR PDF</button>
+                        <button type="button" id="btn-submit" class="btn-tertiary">REGISTRAR PROPOSTA (POST)</button>
+                        <button type="button" id="btn-whatsapp" class="btn-secondary">ENVIAR RESUMO VIA WHATSAPP</button>
+                    </div>
+
+                    <div id="submit-status" class="submit-status" role="status" aria-live="polite"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container footer-grid">
+            <div>
+                <strong>PROJETO XU // TREINAMENTO &amp; DESENVOLVIMENTO</strong>
+                <p>Brigada de Incêndio, Resgate, Altura e Normas Regulamentadoras.</p>
+            </div>
+            <div>
+                <p>CENTRAL DE ATENDIMENTO: (11) 99576-3087</p>
+                <p>SÃO PAULO - SP // ATENDIMENTO IN-COMPANY</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_CONFIG = {
+            baseURL: "",
+            endpoints: {
+                trainings: "/api/trainings",
+                proposals: "https://script.google.com/macros/s/AKfycbwTfOHdTZ0pgl3xR7p_wsf1rAxLMLQ7pHjFINS0v90/exec"
+            },
+            timeoutMs: 25000
+        };
+
+        function fetchWithTimeout(url, options = {}) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), API_CONFIG.timeoutMs);
+            return fetch(url, {...options,
+                    signal: controller.signal
+                })
+                .finally(() => clearTimeout(timer));
+        }
+
+        function setApiStatus(message, kind = "info", show = true) {
+            const el = document.getElementById("api-status");
+            if (!el) return;
+            el.textContent = message || "";
+            el.className = "api-status" + (kind ? " " + kind : "") + (show ? " show" : "");
+        }
+
+        const defaultTrainings = [{
+            id: "nr23-it17",
+            code: "NR-23 / IT-17",
+            category: "incendio",
+            title: "Formação e Reciclagem de Brigada de Incêndio",
+            hours: 8,
+            description: "Prevenção, abandono de área e combate a princípios de incêndio conforme Instrução Técnica do Corpo de Bombeiros.",
+            practice: "Prática real com extintores (AP, PQS, CO2) e montagem de linhas de mangueiras em hidrantes."
+        }, {
+            id: "aph-bls",
+            code: "APH / BLS",
+            category: "incendio",
+            title: "Atendimento Pré-Hospitalar e Primeiros Socorros",
+            hours: 8,
+            description: "Protocolos de emergência médica, avaliação primária, controle de hemorragias e suporte básico à vida.",
+            practice: "Simulação de RCP em manequins adultos/pediátricos, manobra de Heimlich e imobilização em prancha rígida."
+        }, {
+            id: "nr35",
+            code: "NR-35",
+            category: "altura",
+            title: "Trabalho em Altura (Capacitação e Resgate)",
+            hours: 8,
+            description: "Planejamento, organização e execução de atividades acima de 2,00m com risco de queda.",
+            practice: "Inspeção de EPIs, nós e amarrações, linhas de vida, ascensão/descensão controlada e resgate suspenso."
+        }, {
+            id: "nr33",
+            code: "NR-33",
+            category: "altura",
+            title: "Segurança e Saúde nos Trabalhos em Espaços Confinados",
+            hours: 16,
+            description: "Reconhecimento, avaliação, monitoramento de atmosfera e controle de riscos em ambientes confinados.",
+            practice: "Operação de detector multigases, ventilação exaustora, emissão de PET e simulação de resgate."
+        }, {
+            id: "nr10",
+            code: "NR-10",
+            category: "operacional",
+            title: "Segurança em Instalações e Serviços em Eletricidade",
+            hours: 40,
+            description: "Medidas de controle preventivo contra choques elétricos, arcos voltaicos e bloqueio de energias (LOTO).",
+            practice: "Procedimentos de desenergização, testes de ausência de tensão e uso de vestimentas/EPIs isolantes."
+        }, {
+            id: "nr11",
+            code: "NR-11",
+            category: "operacional",
+            title: "Transporte, Movimentação e Manuseio de Materiais",
+            hours: 16,
+            description: "Operação segura de empilhadeiras, paleteiras elétricas, pontes rolantes e içamento de cargas.",
+            practice: "Checklist diário de equipamento, equilíbrio de centro de carga e circuito prático de manobras."
+        }, {
+            id: "nr12",
+            code: "NR-12",
+            category: "operacional",
+            title: "Segurança no Trabalho em Máquinas e Equipamentos",
+            hours: 8,
+            description: "Identificação de zonas de perigo, dispositivos de intertravamento, paradas de emergência e operação segura.",
+            practice: "Inspeção em campo de proteções fixas/móveis e aplicação de procedimento de bloqueio."
+        }, {
+            id: "nr06",
+            code: "NR-06",
+            category: "operacional",
+            title: "Equipamento de Proteção Individual (EPI)",
+            hours: 4,
+            description: "Seleção técnica, Certificado de Aprovação (CA), guarda, conservação e responsabilidade legal.",
+            practice: "Ajuste correto, ensaio de vedação respiratória e higienização de equipamentos."
+        }, {
+            id: "nr05",
+            code: "NR-05",
+            category: "operacional",
+            title: "CIPA - Comissão Interna de Prevenção de Acidentes",
+            hours: 20,
+            description: "Mapeamento de riscos ambientais, investigação de acidentes e prevenção ao assédio no trabalho.",
+            practice: "Elaboração prática de Mapa de Riscos na planta da empresa e roteiro de inspeção."
+        }, {
+            id: "nr18",
+            code: "NR-18",
+            category: "altura",
+            title: "Segurança na Indústria da Construção",
+            hours: 8,
+            description: "Prevenção de soterramento, montagem de andaimes, proteção periférica e ordem em canteiros de obras.",
+            practice: "Verificação de estabilidade de plataformas, ancoragem de andaimes e sinalização de área."
+        }];
+
+        let trainingsData = [...defaultTrainings];
+        let selectedIds = new Set(["nr23-it17", "nr35"]);
+        let activeCatalogFilter = "all";
+        let activeMediaFilter = "all";
+        let currentProposalId = "";
+        let currentProposalDate = "";
+
+        async function loadTrainingsFromAPI() {
+            setApiStatus("GET " + API_CONFIG.endpoints.trainings + " — carregando catálogo...", "info", true);
+            try {
+                const res = await fetchWithTimeout(API_CONFIG.baseURL + API_CONFIG.endpoints.trainings, {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : (data && Array.isArray(data.trainings) ? data.trainings : null);
+                if (!list || list.length === 0) throw new Error("payload vazio/inválido");
+                trainingsData = list;
+                setApiStatus("GET " + API_CONFIG.endpoints.trainings + " — OK (" + list.length + " treinamentos do servidor).", "success", true);
+            } catch (err) {
+                trainingsData = [...defaultTrainings];
+                setApiStatus("GET " + API_CONFIG.endpoints.trainings + " indisponível (" + err.message + "). Usando catálogo local.", "error", true);
+            }
+            renderCatalog(activeCatalogFilter);
+            renderChecklist();
+            renderMediaGrid();
+            updateProposalPreview();
+        }
+
+        async function submitProposalToAPI() {
+            const btn = document.getElementById("btn-submit");
+            const payload = buildProposalPayload();
+
+            if (!payload.client.name) {
+                showSubmitStatus("Preencha a RAZÃO SOCIAL da contratante antes de registrar a proposta.", "error", null);
+                document.getElementById("client-name").focus();
+                return;
+            }
+            if (!payload.client.contact) {
+                showSubmitStatus("Preencha o RESPONSÁVEL / CONTATO antes de registrar a proposta.", "error", null);
+                document.getElementById("client-contact").focus();
+                return;
+            }
+            if (payload.trainings.length === 0) {
+                showSubmitStatus("Selecione ao menos um treinamento para registrar a proposta.", "error", null);
+                return;
+            }
+            if (!payload.trainees || payload.trainees < 1) {
+                showSubmitStatus("Informe o número estimado de alunos (mínimo 1).", "error", null);
+                document.getElementById("trainees-count").focus();
+                return;
+            }
+            if (!API_CONFIG.endpoints.proposals || API_CONFIG.endpoints.proposals.startsWith("COLE_")) {
+                showSubmitStatus("Configure a URL do App da Web do Apps Script em <code>API_CONFIG.endpoints.proposals</code>.", "error", null);
+                return;
+            }
+
+            btn.disabled = true;
+            const originalLabel = btn.textContent;
+            btn.textContent = "ENVIANDO...";
+            setApiStatus("POST — enviando proposta ao servidor...", "info", true);
+
+            try {
+                const res = await fetchWithTimeout(API_CONFIG.endpoints.proposals, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify(payload),
+                    redirect: "follow"
+                });
+
+                if (!res.ok) throw new Error("HTTP " + res.status);
+
+                let data;
+                try {
+                    data = await res.json();
+                } catch {
+                    const raw = await res.text().catch(() => "");
+                    throw new Error("Resposta não-JSON: " + raw.substring(0, 200));
+                }
+
+                if (data.status === "error") throw new Error(data.message || "Erro no servidor");
+                if (data.status !== "success") throw new Error("Status inesperado: " + (data.status || "(vazio)"));
+
+                const remoteId = data.proposalId || data.id || "(sem número)";
+                currentProposalId = remoteId;
+                document.getElementById("prop-id").textContent = currentProposalId;
+
+                setApiStatus("POST — OK. Proposta " + remoteId + " registrada no Drive.", "success", true);
+
+                let msg = "✅ Proposta registrada com sucesso. Número: <strong>" + escapeHtml(remoteId) + "</strong>";
+                if (data.fileUrl) {
+                    msg += "<br>📎 <a href=\"" + escapeHtml(data.fileUrl) + "\" target=\"_blank\" rel=\"noopener\">Abrir PDF no Google Drive</a>";
+                }
+                showSubmitStatus(msg, "success", null);
+
+            } catch (err) {
+                persistProposalLocally(payload);
+                setApiStatus("POST falhou (" + err.message + "). Proposta salva localmente.", "error", true);
+                showSubmitStatus(
+                    "Não foi possível registrar no Drive (" + escapeHtml(err.message) + "). " +
+                    "Proposta armazenada no seu navegador (localStorage). Verifique a URL do Web App e o deploy do Apps Script.",
+                    "error",
+                    payload
+                );
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalLabel;
+            }
+        }
+
+        function buildProposalPayload() {
+            const clientName = document.getElementById("client-name").value.trim();
+            const clientCnpj = document.getElementById("client-cnpj").value.trim();
+            const clientContact = document.getElementById("client-contact").value.trim();
+            const trainees = parseInt(document.getElementById("trainees-count").value, 10) || 0;
+            const location = document.getElementById("training-location").value;
+            const notes = document.getElementById("custom-notes").value.trim();
+
+            const trainings = trainingsData
+                .filter(t => selectedIds.has(t.id))
+                .map(t => ({
+                    id: t.id,
+                    code: t.code,
+                    title: t.title,
+                    hours: t.hours,
+                    category: t.category,
+                    description: t.description || "",
+                    practice: t.practice || ""
+                }));
+
+            const totalHours = trainings.reduce((acc, t) => acc + (Number(t.hours) || 0), 0);
+
+            return {
+                createdAt: new Date().toISOString(),
+                client: {
+                    name: clientName,
+                    cnpj: clientCnpj || null,
+                    contact: clientContact
+                },
+                trainees,
+                location,
+                notes: notes || null,
+                trainings,
+                totalHours
+            };
+        }
+
+        function persistProposalLocally(payload) {
+            try {
+                const key = "pxu-proposals";
+                const store = JSON.parse(localStorage.getItem(key) || "[]");
+                store.push({...payload,
+                    id: "local-" + Date.now()
+                });
+                localStorage.setItem(key, JSON.stringify(store));
+            } catch (e) {
+                console.warn("Falha ao persistir localmente:", e);
+            }
+        }
+
+        function showSubmitStatus(message, kind, payload) {
+            const el = document.getElementById("submit-status");
+            if (!el) return;
+            let html = message;
+            if (payload) {
+                html += "<pre>" + escapeHtml(JSON.stringify(payload, null, 2)) + "</pre>";
+            }
+            el.innerHTML = html;
+            el.className = "submit-status show " + (kind === "success" ? "success" : "error");
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c]));
+        }
+
+        const nrGrid = document.getElementById("nr-grid");
+        const checklistContainer = document.getElementById("checklist-nrs");
+        const mediaGrid = document.getElementById("media-grid");
+        const mediaEmpty = document.getElementById("media-empty");
+
+        function renderCatalog(filter = "all") {
+            activeCatalogFilter = filter;
+            nrGrid.innerHTML = "";
+            const filtered = filter === "all" ?
+                trainingsData :
+                trainingsData.filter(item => item.category === filter);
+
+            if (filtered.length === 0) {
+                nrGrid.innerHTML = '<p style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-muted);border:1px dashed var(--primary-red);">Nenhum treinamento nesta categoria.</p>';
+                return;
+            }
+
+            filtered.forEach(item => {
+                const isSelected = selectedIds.has(item.id);
+                const card = document.createElement("article");
+                card.className = "nr-card";
+                card.innerHTML = `
+          <div>
+            <div class="nr-card-header">
+              <span class="nr-code">${escapeHtml(item.code)}</span>
+              <span class="nr-hours">CARGA: ${item.hours}H</span>
+            </div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+            <div class="nr-practice"><strong>MÓDULO PRÁTICO:</strong> ${escapeHtml(item.practice)}</div>
+          </div>
+          <button type="button" class="btn-add-scope ${isSelected ? 'selected' : ''}" data-id="${item.id}">
+            ${isSelected ? '[X] INCLUÍDO NA PROPOSTA' : '[+] ADICIONAR À PROPOSTA'}
+          </button>
+        `;
+                nrGrid.appendChild(card);
+            });
+
+            nrGrid.querySelectorAll(".btn-add-scope").forEach(btn => {
+                btn.addEventListener("click", e => toggleSelection(e.currentTarget.getAttribute("data-id")));
+            });
+        }
+
+        function renderChecklist() {
+            checklistContainer.innerHTML = "";
+            trainingsData.forEach(item => {
+                const label = document.createElement("label");
+                label.className = "check-item";
+                label.innerHTML = `
+          <input type="checkbox" value="${item.id}" ${selectedIds.has(item.id) ? "checked" : ""}>
+          <span><strong>${escapeHtml(item.code)}</strong> - ${escapeHtml(item.title)} (${item.hours}h)</span>
+        `;
+                label.querySelector("input").addEventListener("change", () => toggleSelection(item.id));
+                checklistContainer.appendChild(label);
+            });
+        }
+
+        function renderMediaGrid() {
+            const cards = mediaGrid.querySelectorAll(".media-card");
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const category = card.getAttribute("data-category") || "";
+                const related = (card.getAttribute("data-related") || "")
+                    .split(",").map(s => s.trim()).filter(Boolean);
+
+                let show = false;
+                if (activeMediaFilter === "all") show = true;
+                else if (activeMediaFilter === "selected") show = related.some(id => selectedIds.has(id));
+                else show = category === activeMediaFilter;
+
+                card.style.display = show ? "" : "none";
+                if (show) visibleCount++;
+            });
+
+            if (mediaEmpty) mediaEmpty.style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        function toggleSelection(id) {
+            if (selectedIds.has(id)) selectedIds.delete(id);
+            else selectedIds.add(id);
+            renderCatalog(activeCatalogFilter);
+            renderChecklist();
+            renderMediaGrid();
+            updateProposalPreview();
+        }
+
+        function updateProposalPreview() {
+            const client = document.getElementById("client-name").value.trim();
+            const cnpj = document.getElementById("client-cnpj").value.trim();
+            const contact = document.getElementById("client-contact").value.trim();
+            const count = document.getElementById("trainees-count").value || "0";
+            const location = document.getElementById("training-location").value;
+            const notes = document.getElementById("custom-notes").value.trim();
+
+            document.getElementById("out-client").textContent = client || "[Aguardando preenchimento]";
+            document.getElementById("out-cnpj").textContent = cnpj || "Não informado";
+            document.getElementById("out-contact").textContent = contact || "[Responsável]";
+            document.getElementById("out-count").textContent = count;
+            document.getElementById("out-location").textContent = location;
+
+            const notesBlock = document.getElementById("out-notes-block");
+            if (notes) {
+                notesBlock.style.display = "block";
+                document.getElementById("out-notes").textContent = notes;
+            } else {
+                notesBlock.style.display = "none";
+            }
+
+            const tbody = document.getElementById("out-nr-table");
+            tbody.innerHTML = "";
+            let totalHours = 0;
+
+            if (selectedIds.size === 0) {
+                tbody.innerHTML = `<tr><td colspan="3">Nenhum treinamento selecionado.</td></tr>`;
+            } else {
+                trainingsData.forEach(item => {
+                    if (selectedIds.has(item.id)) {
+                        totalHours += Number(item.hours) || 0;
+                        const tr = document.createElement("tr");
+                        tr.innerHTML = `
+              <td><strong>${escapeHtml(item.code)}</strong></td>
+              <td>${escapeHtml(item.title)}<br><small>${escapeHtml(item.practice)}</small></td>
+              <td>${item.hours}h</td>
+            `;
+                        tbody.appendChild(tr);
+                    }
+                });
+            }
+
+            document.getElementById("out-total-hours").textContent = totalHours;
+        }
+
+        document.querySelectorAll('[data-bar="catalog"] .filter-btn').forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll('[data-bar="catalog"] .filter-btn').forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderCatalog(btn.getAttribute("data-filter"));
+            });
+        });
+
+        document.querySelectorAll('[data-bar="media"] .filter-btn').forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll('[data-bar="media"] .filter-btn').forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeMediaFilter = btn.getAttribute("data-media-filter");
+                renderMediaGrid();
+            });
+        });
+
+        ["client-name", "client-cnpj", "client-contact", "trainees-count", "training-location", "custom-notes"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener("input", updateProposalPreview);
+        });
+
+        document.getElementById("btn-print").addEventListener("click", () => window.print());
+        document.getElementById("btn-submit").addEventListener("click", submitProposalToAPI);
+
+        document.getElementById("btn-whatsapp").addEventListener("click", () => {
+            const client = document.getElementById("client-name").value.trim() || "Empresa Interessada";
+            const count = document.getElementById("trainees-count").value || "1";
+            const location = document.getElementById("training-location").value;
+
+            const selectedList = trainingsData
+                .filter(item => selectedIds.has(item.id))
+                .map(item => `- ${item.code}: ${item.title} (${item.hours}h)`)
+                .join("\n");
+
+            const text = [
+                "*PROPOSTA TÉCNICA - PROJETO XU*",
+                "",
+                "*Solicitante:* " + client,
+                "*Efetivo:* " + count + " participantes",
+                "*Modalidade:* " + location,
+                "",
+                "*Treinamentos Selecionados:*",
+                selectedList || "A definir",
+                "",
+                "Solicito orçamento formal e disponibilidade de agenda."
+            ].join("\n");
+
+            window.open("https://wa.me/5511995763087?text=" + encodeURIComponent(text), "_blank");
+        });
+
+        async function init() {
+            const today = new Date();
+            currentProposalDate = today.toLocaleDateString("pt-BR");
+            document.getElementById("prop-date").textContent = currentProposalDate;
+            document.getElementById("prop-id").textContent = "Aguardando registro";
+
+            renderCatalog();
+            renderChecklist();
+            renderMediaGrid();
+            updateProposalPreview();
+
+            await loadTrainingsFromAPI();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
