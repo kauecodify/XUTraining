@@ -89,6 +89,25 @@
             display: block;
         }
         
+        .social-header-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.15);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+        }
+        
         .doc-code {
             display: inline-block;
             font-size: 11px;
@@ -734,6 +753,16 @@
                 <div class="logo-frame">
                     <img src="./media/logo.jpg" alt="Projeto XU" class="brand-logo">
                 </div>
+
+                <div class="social-header-links">
+                    <a href="https://wa.me/5511995763087" target="_blank" rel="noopener" title="Fale conosco no WhatsApp">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" class="social-icon">
+                    </a>
+                    <a href="https://www.instagram.com/xutreinamentos/" target="_blank" rel="noopener" title="Siga-nos no Instagram">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" class="social-icon">
+                    </a>
+                </div>
+
                 <div>
                     <span class="doc-code">DOC-REF // PXU-2027-NR</span>
                     <h1>PROJETO XU</h1>
@@ -760,14 +789,10 @@
             </div>
 
             <div class="filter-bar" data-bar="catalog">
-                <button class="filter-btn active" data-filter="all">TODAS AS
-            NORMAS</button>
-                <button class="filter-btn" data-filter="incendio">COMBATE A INCÊNDIO /
-            APH</button>
-                <button class="filter-btn" data-filter="altura">ALTURA / ESPAÇO
-            CONFINADO</button>
-                <button class="filter-btn" data-filter="operacional">OPERACIONAL /
-            MÁQUINAS</button>
+                <button class="filter-btn active" data-filter="all">TODAS AS NORMAS</button>
+                <button class="filter-btn" data-filter="incendio">COMBATE A INCÊNDIO / APH</button>
+                <button class="filter-btn" data-filter="altura">ALTURA / ESPAÇO CONFINADO</button>
+                <button class="filter-btn" data-filter="operacional">OPERACIONAL / MÁQUINAS</button>
             </div>
 
             <div id="nr-grid" class="nr-grid"></div>
@@ -781,21 +806,16 @@
             </div>
 
             <div class="filter-bar" data-bar="media">
-                <button class="filter-btn active" data-media-filter="all">TODAS AS
-            EVIDÊNCIAS</button>
-                <button class="filter-btn" data-media-filter="selected">SOMENTE DA
-            PROPOSTA</button>
-                <button class="filter-btn" data-media-filter="incendio">INCÊNDIO /
-            APH</button>
-                <button class="filter-btn" data-media-filter="altura">ALTURA /
-            CONFINADO</button>
-                <button class="filter-btn" data-media-filter="operacional">OPERACIONAL
-            / MÁQUINAS</button>
+                <button class="filter-btn active" data-media-filter="all">TODAS AS EVIDÊNCIAS</button>
+                <button class="filter-btn" data-media-filter="selected">SOMENTE DA PROPOSTA</button>
+                <button class="filter-btn" data-media-filter="incendio">INCÊNDIO / APH</button>
+                <button class="filter-btn" data-media-filter="altura">ALTURA / CONFINADO</button>
+                <button class="filter-btn" data-media-filter="operacional">OPERACIONAL / MÁQUINAS</button>
             </div>
 
             <div class="media-grid" id="media-grid">
                 <figure class="media-card" data-related="nr23-it17" data-category="incendio">
-                    <img src="media/pratica-hidrante.jpeg">
+                    <img src="media/pratica-hidrante.jpeg" alt="Prática de Hidrante">
                     <figcaption>
                         <span class="tag">FIG. 01 // PRÁTICA</span>
                         <strong>COMBATE A INCÊNDIO E HIDRANTES (NR-23 / IT-17)</strong>
@@ -805,7 +825,7 @@
                 </figure>
 
                 <figure class="media-card" data-related="aph-bls" data-category="incendio">
-                    <img src="media/pratica-aph.jpeg">
+                    <img src="media/pratica-aph.jpeg" alt="Prática de APH">
                     <figcaption>
                         <span class="tag">FIG. 02 // PRÁTICA</span>
                         <strong>ATENDIMENTO PRÉ-HOSPITALAR E RCP</strong>
@@ -835,7 +855,7 @@
                 </figure>
 
                 <figure class="media-card" data-related="nr05,nr06,nr18" data-category="operacional">
-                    <img src="media/teorica-sala.jpeg">
+                    <img src="media/teorica-sala.jpeg" alt="Sala de Aula">
                     <figcaption>
                         <span class="tag">FIG. 05 // IN-COMPANY</span>
                         <strong>ANÁLISE DE RISCO E LEGISLAÇÃO (NR-01 / PGR)</strong>
@@ -930,7 +950,6 @@
             </p>
         </section>
 
-        <!-- SEÇÃO 03: GERADOR -->
         <section id="gerador" class="section-block">
             <div class="section-header">
                 <h2>[03] AUTOMAÇÃO DE PROPOSTA TÉCNICA E COMERCIAL</h2>
@@ -943,8 +962,7 @@
                     <h3>PARÂMETROS DA CONTRATANTE</h3>
 
                     <div class="form-group">
-                        <label for="client-name">RAZÃO SOCIAL / CONDOMÍNIO / EMPRESA
-                *</label>
+                        <label for="client-name">RAZÃO SOCIAL / CONDOMÍNIO / EMPRESA *</label>
                         <input type="text" id="client-name" required placeholder="Ex: Indústria Metalúrgica Alfa Ltda">
                     </div>
 
@@ -967,15 +985,10 @@
                         <div class="form-group">
                             <label for="training-location">LOCAL DE EXECUÇÃO *</label>
                             <select id="training-location">
-                  <option
-                    value="In-Company (Nas instalações do cliente)">In-Company
-                    (No cliente)</option>
-                  <option value="Campo de Treinamento Projeto XU">Campo de
-                    Treinamento Projeto XU</option>
-                  <option
-                    value="Híbrido (Teoria Online + Prática Presencial)">Híbrido
-                    (Teoria + Prática)</option>
-                </select>
+                                <option value="In-Company (Nas instalações do cliente)">In-Company (No cliente)</option>
+                                <option value="Campo de Treinamento Projeto XU">Campo de Treinamento Projeto XU</option>
+                                <option value="Híbrido (Teoria Online + Prática Presencial)">Híbrido (Teoria + Prática)</option>
+                            </select>
                         </div>
                     </div>
 
@@ -995,17 +1008,14 @@
                         <div class="doc-header-brand">
                             <img src="media/logo-projeto-xu.png" alt="Logo Projeto XU" class="doc-logo" onerror="this.style.display='none'">
                             <div>
-                                <strong>PROJETO XU // TREINAMENTO &amp;
-                    DESENVOLVIMENTO</strong><br>
+                                <strong>PROJETO XU // TREINAMENTO &amp; DESENVOLVIMENTO</strong><br>
                                 <span>BRIGADA DE INCÊNDIO E NORMAS TÉCNICAS</span><br>
                                 <span>CONTATO TÉCNICO: (11) 99576-3087</span>
                             </div>
                         </div>
                         <div class="doc-meta">
-                            <span>PROPOSTA Nº: <strong id="prop-id">Aguardando
-                    registro</strong></span><br>
-                            <span>DATA: <strong
-                    id="prop-date">--/--/----</strong></span><br>
+                            <span>PROPOSTA Nº: <strong id="prop-id">Aguardando registro</strong></span><br>
+                            <span>DATA: <strong id="prop-date">--/--/----</strong></span><br>
                             <span>VALIDADE: <strong>15 DIAS</strong></span>
                         </div>
                     </div>
@@ -1013,19 +1023,16 @@
                     <hr class="doc-divider">
 
                     <div class="doc-client-box">
-                        <p><strong>CONTRATANTE:</strong> <span id="out-client">[Aguardando
-                  preenchimento]</span></p>
+                        <p><strong>CONTRATANTE:</strong> <span id="out-client">[Aguardando preenchimento]</span></p>
                         <p><strong>CNPJ:</strong> <span id="out-cnpj">Não informado</span> | <strong>A/C:</strong> <span id="out-contact">[Responsável]</span></p>
                         <p><strong>Nº DE PARTICIPANTES:</strong> <span id="out-count" class="highlight">12</span></p>
-                        <p><strong>MODALIDADE:</strong> <span id="out-location">In-Company
-                  (Nas instalações do cliente)</span></p>
+                        <p><strong>MODALIDADE:</strong> <span id="out-location">In-Company (Nas instalações do cliente)</span></p>
                     </div>
 
                     <div class="doc-section">
                         <h4>1. OBJETO E METODOLOGIA PRÁTICA</h4>
                         <p>Apresentamos proposta técnica para capacitação profissional com foco em prevenção de acidentes, resposta a emergências e conformidade legal. Todos os módulos contemplam fundamentação teórica objetiva e execução prática intensiva
-                            com equipamentos homologados.
-                        </p>
+                            com equipamentos homologados.</p>
                     </div>
 
                     <div class="doc-section">
@@ -1040,14 +1047,11 @@
                             </thead>
                             <tbody id="out-nr-table">
                                 <tr>
-                                    <td colspan="3">Selecione ao menos um treinamento ao lado.
-                                    </td>
+                                    <td colspan="3">Selecione ao menos um treinamento ao lado.</td>
                                 </tr>
                             </tbody>
                         </table>
-                        <p class="total-hours"><strong>CARGA HORÁRIA TOTAL
-                  ESTIMADA:</strong> <span id="out-total-hours">0</span> horas
-                        </p>
+                        <p class="total-hours"><strong>CARGA HORÁRIA TOTAL ESTIMADA:</strong> <span id="out-total-hours">0</span> horas</p>
                     </div>
 
                     <div class="doc-section">
@@ -1065,8 +1069,7 @@
                     </div>
 
                     <div class="doc-actions no-print">
-                        <button type="button" id="btn-print" class="btn-primary">IMPRIMIR
-                / SALVAR PDF</button>
+                        <button type="button" id="btn-print" class="btn-primary">IMPRIMIR / SALVAR PDF</button>
                         <button type="button" id="btn-submit" class="btn-tertiary">REGISTRAR PROPOSTA (POST)</button>
                         <button type="button" id="btn-whatsapp" class="btn-secondary">ENVIAR RESUMO VIA WHATSAPP</button>
                     </div>
@@ -1408,19 +1411,19 @@
                 const card = document.createElement("article");
                 card.className = "nr-card";
                 card.innerHTML = `
-          <div>
-            <div class="nr-card-header">
-              <span class="nr-code">${escapeHtml(item.code)}</span>
-              <span class="nr-hours">CARGA: ${item.hours}H</span>
-            </div>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.description)}</p>
-            <div class="nr-practice"><strong>MÓDULO PRÁTICO:</strong> ${escapeHtml(item.practice)}</div>
-          </div>
-          <button type="button" class="btn-add-scope ${isSelected ? 'selected' : ''}" data-id="${item.id}">
-            ${isSelected ? '[X] INCLUÍDO NA PROPOSTA' : '[+] ADICIONAR À PROPOSTA'}
-          </button>
-        `;
+                    <div>
+                        <div class="nr-card-header">
+                            <span class="nr-code">${escapeHtml(item.code)}</span>
+                            <span class="nr-hours">CARGA: ${item.hours}H</span>
+                        </div>
+                        <h3>${escapeHtml(item.title)}</h3>
+                        <p>${escapeHtml(item.description)}</p>
+                        <div class="nr-practice"><strong>MÓDULO PRÁTICO:</strong> ${escapeHtml(item.practice)}</div>
+                    </div>
+                    <button type="button" class="btn-add-scope ${isSelected ? 'selected' : ''}" data-id="${item.id}">
+                        ${isSelected ? '[X] INCLUÍDO NA PROPOSTA' : '[+] ADICIONAR À PROPOSTA'}
+                    </button>
+                `;
                 nrGrid.appendChild(card);
             });
 
@@ -1435,9 +1438,9 @@
                 const label = document.createElement("label");
                 label.className = "check-item";
                 label.innerHTML = `
-          <input type="checkbox" value="${item.id}" ${selectedIds.has(item.id) ? "checked" : ""}>
-          <span><strong>${escapeHtml(item.code)}</strong> - ${escapeHtml(item.title)} (${item.hours}h)</span>
-        `;
+                    <input type="checkbox" value="${item.id}" ${selectedIds.has(item.id) ? "checked" : ""}>
+                    <span><strong>${escapeHtml(item.code)}</strong> - ${escapeHtml(item.title)} (${item.hours}h)</span>
+                `;
                 label.querySelector("input").addEventListener("change", () => toggleSelection(item.id));
                 checklistContainer.appendChild(label);
             });
@@ -1449,8 +1452,7 @@
 
             cards.forEach(card => {
                 const category = card.getAttribute("data-category") || "";
-                const related = (card.getAttribute("data-related") || "")
-                    .split(",").map(s => s.trim()).filter(Boolean);
+                const related = (card.getAttribute("data-related") || "").split(",").map(s => s.trim()).filter(Boolean);
 
                 let show = false;
                 if (activeMediaFilter === "all") show = true;
@@ -1507,10 +1509,10 @@
                         totalHours += Number(item.hours) || 0;
                         const tr = document.createElement("tr");
                         tr.innerHTML = `
-              <td><strong>${escapeHtml(item.code)}</strong></td>
-              <td>${escapeHtml(item.title)}<br><small>${escapeHtml(item.practice)}</small></td>
-              <td>${item.hours}h</td>
-            `;
+                            <td><strong>${escapeHtml(item.code)}</strong></td>
+                            <td>${escapeHtml(item.title)}<br><small>${escapeHtml(item.practice)}</small></td>
+                            <td>${item.hours}h</td>
+                        `;
                         tbody.appendChild(tr);
                     }
                 });
